@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Este arquivo define a estrutura de navegação principal do app usando .NET MAUI Shell -->
+
+<Shell
+    x:Class="Teste.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:Teste.Views"
+    Title="TesteMenu"
+    
+    FlyoutBehavior="Locked"
+    Shell.TabBarIsVisible="False">
+
+    <!-- Troca o menu padrão do Shell por um menu personalizado.
+         Permite definir o *conteúdo* que vai ficar na lateral -->
+    <Shell.FlyoutContent>
+        <!-- Aqui está sendo usado um controle chamado SideMenuView,
+             que está na pasta Views do projeto -->
+        <views:SideMenuView x:Name="CustomSideMenu" />
+    </Shell.FlyoutContent>
+
+    <!-- FlyoutItem representa um grupo de páginas dentro do Shell.
+         FlyoutItemIsVisible="False" significa que elas NÃO vão aparecer no flyout,
+         porque já temos o menu personalizado controlando isso -->
+    <FlyoutItem FlyoutItemIsVisible="False" FlyoutDisplayOptions="AsSingleItem">
+
+        <!-- ShellContent representa uma página navegável.
+             ContentTemplate define QUAL página será carregada.
+             Route define o "nome da rota" usada para navegação por código. -->
+
+        <!--Para remover o menu de alguma página, basta acrescentar no XAML dela: Shell.FlyoutBehavior="Disabled"-->
+        
+        <ShellContent
+            Title=""
+            ContentTemplate="{DataTemplate views:MainPage}"
+            Route="MainPage" />
+
+        <ShellContent
+            Title=""
+            ContentTemplate="{DataTemplate views:HomePage}"
+            Route="HomePage" />
+
+        <ShellContent
+            Title=""
+            ContentTemplate="{DataTemplate views:SettingsPage}"
+            Route="SettingsPage" />
+
+    </FlyoutItem>
+</Shell>

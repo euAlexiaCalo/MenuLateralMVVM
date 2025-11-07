@@ -1,0 +1,6 @@
+Criar as pastas  MVVM (Views - Models - ViewModels - Converters)
+Criar na View o arquivo com o menu personalizado e as páginas do APP
+Dizer no Shell as rotas
+Criar o Model do item individual do menu
+Criar o ViewModel com as lógicas de estado do menu lateral
+Se necessário, crie um conversor para alterar a aparência de um item do menu selecionado

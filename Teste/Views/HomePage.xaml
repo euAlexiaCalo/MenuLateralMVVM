@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Esta é a página Home (uma das telas principais do aplicativo) -->
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Teste.Views.HomePage"
+	Shell.NavBarIsVisible="True">
+
+    <!-- Layout que organiza elementos verticalmente e centraliza no meio da tela -->
+    <VerticalStackLayout
+        VerticalOptions="Center"
+        HorizontalOptions="Center">
+
+        <!-- Texto exibido na página -->
+        <Label
+            Text="Página Home"
+            FontSize="20"/>
+    </VerticalStackLayout>
+
+</ContentPage>

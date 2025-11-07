@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Esta página representa a tela de Configurações do aplicativo -->
+
+<ContentPage 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Teste.Views.SettingsPage"
+    Shell.NavBarIsVisible="True">
+
+    <!-- Layout principal empilhando os elementos verticalmente e centralizando -->
+    <VerticalStackLayout 
+        VerticalOptions="Center"
+        HorizontalOptions="Center">
+
+        <!-- Título simples da página -->
+        <Label 
+            Text="Página de Configurações"
+            FontSize="20"/>
+    </VerticalStackLayout>
+
+</ContentPage>

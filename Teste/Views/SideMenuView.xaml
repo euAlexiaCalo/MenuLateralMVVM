@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Este arquivo define o menu lateral personalizado (SideMenuView) -->
+
+<ContentView
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:Teste.ViewModels"
+    x:Class="Teste.Views.SideMenuView"
+    x:Name="MenuView">
+
+    <!-- Define o ViewModel usado por este menu -->
+    <ContentView.BindingContext>
+        <vm:MenuViewModel/>
+    </ContentView.BindingContext>
+
+    <!-- Layout principal dividido em duas linhas -->
+    <Grid RowDefinitions="2*, 8.5*">
+
+        <!-- Parte de cima com logo e título -->
+        <HorizontalStackLayout
+            Grid.Row="0"
+            HorizontalOptions="Center"
+            VerticalOptions="Center"
+            Spacing="14"
+            MinimumHeightRequest="60">
+
+            <!-- Imagem do logo -->
+            <Image
+                Source="teste.png"
+                Aspect="AspectFit"
+                MaximumWidthRequest="40"
+                VerticalOptions="Center"/>
+
+            <!-- Nome do app exibido ao lado do logo -->
+            <Label
+                Text="Teste"              
+                FontSize="50"
+                VerticalOptions="Center"/>
+        </HorizontalStackLayout>
+
+        <!-- Parte de baixo com o fundo arredondado onde ficam os botões do menu -->
+        <Border
+            Grid.Row="1"
+            BackgroundColor="Bisque"
+            StrokeShape="RoundRectangle 0 200 0 0"
+            StrokeThickness="0"
+            Shadow="{x:Null}"
+            HorizontalOptions="Fill">
+
+            <!-- Empilha todo conteúdo do menu verticalmente -->
+            <VerticalStackLayout HorizontalOptions="Fill" VerticalOptions="Center" Padding="0">
+
+                <!-- Lista dos itens do menu, conectada ao Items do ViewModel -->
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Items}">
+
+                    <!-- Template de cada item do menu -->
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate>
+
+                            <!-- Fundo de cada item -->
+                            <Border
+                                x:Name="MenuOptionBorder"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 40 0 40 0"
+                                Padding="24"
+                                Margin="20, 4, 0,4"
+                                Shadow="{x:Null}">
+
+                                <!-- Muda a cor do fundo quando o item for o selecionado -->
+                                <Border.Triggers>
+                                    <DataTrigger 
+                                        TargetType="Border" 
+                                        Binding="{Binding IsSelected}" 
+                                        Value="True">
+                                        <Setter Property="BackgroundColor" Value="OldLace"/>
+                                    </DataTrigger>
+                                </Border.Triggers>
+
+                                <!-- Efeito visual quando passar o mouse (PointerOver) -->
+                                <VisualStateManager.VisualStateGroups>
+                                    <VisualStateGroupList>
+                                        <VisualStateGroup x:Name="CommonStates">
+
+                                            <VisualState x:Name="Normal">
+                                                <VisualState.Setters>
+                                                </VisualState.Setters>
+                                            </VisualState>
+
+                                            <VisualState x:Name="PointerOver">
+                                                <VisualState.Setters>
+                                                    <Setter Property="BackgroundColor" Value="BlanchedAlmond" />
+                                                </VisualState.Setters>
+                                            </VisualState>
+
+                                        </VisualStateGroup>
+                                    </VisualStateGroupList>
+                                </VisualStateManager.VisualStateGroups>
+
+                                <!-- Ação ao clicar no item do menu -->
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer 
+                                        Command="{Binding Source={x:Reference MenuView}, Path=BindingContext.NavigateCommand}"
+                                        CommandParameter="{Binding .}" />
+                                </Border.GestureRecognizers>
+
+                                <!-- Layout interno do item: ícone + texto -->
+                                <HorizontalStackLayout Spacing="24">
+                                    <Image Source="{Binding Icon}" HeightRequest="30" Aspect="AspectFit"/>
+                                    <Label Text="{Binding Title}" TextColor="DarkOrange" FontSize="24" VerticalOptions="Center"/>
+                                </HorizontalStackLayout>
+
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
+
+</ContentView>
