@@ -112,4 +112,4 @@ O objetivo principal é gerenciar a navegação entre diferentes páginas (Home,
 ---
 
 📜 **Licença**
-- Este projeto está sob a licença MIT. Veja `LICENSE` para mais detalhes.
+- Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
