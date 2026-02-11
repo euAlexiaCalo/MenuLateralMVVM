@@ -36,8 +36,10 @@ O objetivo principal é gerenciar a navegação entre diferentes páginas (Home,
 ## Como obter o projeto
 
 ### Opção 1 — Git (recomendado)
+```bash
 - `git clone https://github.com/seu-usuario/seu-repo.git`
 - `cd seu-repo`
+```
 
 ### Opção 2 — Download
 - Baixe o .zip do repositório
@@ -77,6 +79,7 @@ O objetivo principal é gerenciar a navegação entre diferentes páginas (Home,
 
 ## 📁 Estrutura do Projeto
 
+```text
 /Projeto
 ├─ Models
 │  └─ MenuItemModel.cs
@@ -89,6 +92,7 @@ O objetivo principal é gerenciar a navegação entre diferentes páginas (Home,
 │  ├─ MainPage.xaml
 │  └─ OutrasPaginas...
 └─ App.xaml
+```
 
 ---
 
